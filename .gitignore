@@ -1,0 +1,8 @@
+.env
+.task-input/
+sonarr/
+radarr/
+prowlarr/
+jellyseerr/
+qbittorrent/
+gluetun/data/
