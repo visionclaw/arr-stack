@@ -6,3 +6,5 @@ prowlarr/
 jellyseerr/
 qbittorrent/
 gluetun/data/
+webapp/node_modules/
+webapp/dist/

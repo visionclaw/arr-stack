@@ -172,3 +172,20 @@ curl -s -o /dev/null -w 'qBittorrent: %{http_code}\n' http://localhost:8087
 Change `TZ`, `PUID`, or `PGID` in `.env` to match your host. Apply the change with `docker compose up -d`. Existing files must remain writable by the selected user and group. To avoid a host port conflict, change only the left side of a UI port mapping, such as `7879:7878`. Keep the internal ports unchanged; the hooks require qBittorrent on port `8087`.
 
 Music support with Lidarr was retired before this repository was created. Add it with the same config and shared `/data` mount pattern if wanted.
+
+## Optional unified PWA (`webapp/`)
+
+An optional, responsive PWA (iPhone, iPad, and desktop) is included under `webapp/` without modifying or replacing any of the existing service UIs.
+
+- **Library & playback:** Browse your Jellyfin library, Continue Watching, and two-way synced Favorites, with native HLS playback (iOS/iPadOS AVPlayer + macOS Safari + `hls.js` fallback) and Cast support (AirPlay, browser Remote Playback, and Jellyfin remote sessions).
+- **Discover & request:** Search TMDB and request movies/series through Jellyseerr with quality and season selection.
+- **Downloads:** Live qBittorrent transfer telemetry with pause, resume, top-priority, and remove actions.
+- **System:** Live health checks and direct links to all stack UIs, storage usage, and optional color themes (defaults to a neutral dark palette).
+
+Run it alongside the stack with the optional Compose overlay:
+
+```sh
+ARR_WEBAPP_PASSWORD=your-password docker compose -f docker-compose.yml -f docker-compose.webapp.yml up -d --build
+```
+
+Then open `http://localhost:5275` (or set `PUBLIC_HOST` / `JELLYFIN_URL` in `.env` as needed).
