@@ -1,0 +1,31 @@
+# Optional unified PWA frontend/proxy for the Arr stack.
+# Usage:
+#   docker compose -f docker-compose.yml -f docker-compose.webapp.yml up -d --build
+services:
+  webapp:
+    build:
+      context: ./webapp
+    container_name: arr-webapp
+    restart: unless-stopped
+    ports:
+      - "${WEBAPP_PORT:-5275}:5275"
+    environment:
+      - TZ=${TZ:-Etc/UTC}
+      - PUBLIC_HOST=${PUBLIC_HOST:-localhost}
+      - MEDIA_ROOT=/data
+      - SONARR_URL=http://sonarr:8989
+      - RADARR_URL=http://radarr:7878
+      - PROWLARR_URL=http://prowlarr:9696
+      - JELLYSEERR_URL=http://jellyseerr:5055
+      - QBITTORRENT_URL=${QBITTORRENT_URL:-http://gluetun:8087}
+      - JELLYFIN_URL=${JELLYFIN_URL:-http://host.docker.internal:8096}
+      - ARR_WEBAPP_USER=${ARR_WEBAPP_USER:-admin}
+      - ARR_WEBAPP_PASSWORD=${ARR_WEBAPP_PASSWORD:-}
+      - SONARR_API_KEY=${SONARR_API_KEY:-}
+      - RADARR_API_KEY=${RADARR_API_KEY:-}
+      - PROWLARR_API_KEY=${PROWLARR_API_KEY:-}
+    volumes:
+      - ./sonarr/config.xml:/arr-configs/sonarr.xml:ro
+      - ./radarr/config.xml:/arr-configs/radarr.xml:ro
+      - ./prowlarr/config.xml:/arr-configs/prowlarr.xml:ro
+      - ${MEDIA_ROOT:?set MEDIA_ROOT in .env}:/data:ro
